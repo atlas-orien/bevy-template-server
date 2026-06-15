@@ -18,7 +18,7 @@ pub async fn start(bind: &str, engine: EngineConfig, router: routes::GameRouter)
     loop {
         match server.tick().await? {
             UdpServerEvent::Message { peer, message } if message.as_bytes() != [0] => {
-                match routes::handle_packet(&router, message.as_bytes()).await {
+                match routes::handle_packet(&router, peer, message.as_bytes()).await {
                     Ok(Some(reply)) => {
                         let _ = server.send_to(peer, &reply)?;
                     }
@@ -31,6 +31,7 @@ pub async fn start(bind: &str, engine: EngineConfig, router: routes::GameRouter)
             UdpServerEvent::Message { .. } | UdpServerEvent::Idle => {}
             UdpServerEvent::SendFailed { peer, failed } => {
                 error!("{peer}: send failed: {failed:?}; disconnecting peer");
+                let _ = router.state().disconnect(peer);
                 server.disconnect(peer);
             }
         }

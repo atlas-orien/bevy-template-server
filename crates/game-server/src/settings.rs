@@ -8,6 +8,7 @@ use crate::error::Result;
 pub struct Settings {
     #[serde(default)]
     pub game: GameCfg,
+    pub jwt_verify: JwtVerifyRemoteCfg,
 }
 
 #[derive(Debug, Deserialize)]
@@ -16,6 +17,13 @@ pub struct GameCfg {
     pub bind: String,
     #[serde(default)]
     pub engine: EngineCfg,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct JwtVerifyRemoteCfg {
+    pub url: String,
+    pub header: String,
+    pub token: String,
 }
 
 impl Default for GameCfg {

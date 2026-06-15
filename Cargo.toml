@@ -35,6 +35,8 @@ cmdproto = { path = "../cmdproto" }
 fnroute = "0.1.0"
 msrt-udp = "0.1.0"
 toolcraft-config = { version = "0.2.0" }
+toolcraft-jwt = { version = "0.3.6" }
+toolcraft-request = { version = "0.2.3" }
 
 # individual crates
 repo = { path = "crates/repo" }

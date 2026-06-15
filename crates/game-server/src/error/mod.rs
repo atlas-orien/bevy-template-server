@@ -12,6 +12,9 @@ pub enum Error {
     #[error("cmdproto error: {0}")]
     Cmdproto(#[from] cmdproto::Error),
 
+    #[error("jwt error: {0}")]
+    Jwt(#[from] toolcraft_jwt::error::Error),
+
     #[error("route error: {0}")]
     Route(#[from] fnroute::RouteError),
 

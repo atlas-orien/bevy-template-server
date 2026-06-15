@@ -1,8 +1,16 @@
+use std::net::SocketAddr;
+
 use cmdproto::PacketTos;
+use toolcraft_jwt::Claims;
+
+use crate::error;
 
 #[derive(Debug, Clone)]
 pub struct GameRequest {
+    pub peer: SocketAddr,
     pub packet: PacketTos,
+    #[allow(dead_code)]
+    pub claims: Option<Claims>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -30,7 +38,7 @@ impl From<Option<Vec<u8>>> for GameResponse {
 }
 
 #[derive(Debug)]
-pub struct GameRouteOutput(pub cmdproto::Result<GameResponse>);
+pub struct GameRouteOutput(pub error::Result<GameResponse>);
 
 impl From<GameResponse> for GameRouteOutput {
     fn from(value: GameResponse) -> Self {
@@ -38,8 +46,14 @@ impl From<GameResponse> for GameRouteOutput {
     }
 }
 
+impl From<error::Result<Option<Vec<u8>>>> for GameRouteOutput {
+    fn from(value: error::Result<Option<Vec<u8>>>) -> Self {
+        Self(value.map(GameResponse::from))
+    }
+}
+
 impl From<cmdproto::Result<Option<Vec<u8>>>> for GameRouteOutput {
     fn from(value: cmdproto::Result<Option<Vec<u8>>>) -> Self {
-        Self(value.map(GameResponse::from))
+        Self(value.map(GameResponse::from).map_err(Into::into))
     }
 }
