@@ -1,0 +1,17 @@
+[package]
+name = "game-server"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[dependencies]
+cmdproto.workspace = true
+fnroute.workspace = true
+msrt-udp.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-appender.workspace = true
+serde.workspace = true
+toolcraft-config.workspace = true
